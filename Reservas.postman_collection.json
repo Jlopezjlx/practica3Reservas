@@ -1,0 +1,776 @@
+{
+	"info": {
+		"_postman_id": "46cd109b-00ba-494e-9b22-2cf3bcb47d32",
+		"name": "Reservas",
+		"description": "Colección basada en el OpenAPI: Addbook, GetBook y DeleteBook.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8476202",
+		"_collection_link": "https://winter-satellite-821475.postman.co/workspace/Team-Workspace~e50a7506-f8d4-4220-847f-63fcd2512506/collection/8476202-46cd109b-00ba-494e-9b22-2cf3bcb47d32?action=share&source=collection_link&creator=8476202"
+	},
+	"item": [
+		{
+			"name": "integration",
+			"item": [
+				{
+					"name": "agregar libro 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('jSON Schema valitation', function(){",
+									"",
+									"if(json.lenght){",
+									"    pm.expect(json[0]).to.have.keys(['ID','Msg']);",
+									"}",
+									"});",
+									"",
+									"pm.collectionVariables.set('bookId1', json.ID);",
+									"pm.test('ID guardado en collectionVariables', () => pm.collectionVariables.get('bookId1'));",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"let randomIsbn = Math.floor(10000 + Math.random() * 90000).toString();",
+									"",
+									"let randomAisle = Math.floor(100 + Math.random() * 900).toString();",
+									"",
+									"pm.collectionVariables.set(\"isbn1\", randomIsbn);",
+									"pm.collectionVariables.set(\"aisle1\", randomAisle);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"{{bookName}}\",\n  \"isbn\": \"{{isbn1}}\",\n  \"aisle\": \"{{aisle1}}\",\n  \"author\": \"{{author}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/Addbook.php",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"Addbook.php"
+							]
+						},
+						"description": "Agrega un nuevo libro. Devuelve { Msg, ID } donde ID = isbn + aisle."
+					},
+					"response": []
+				},
+				{
+					"name": "agregar libro 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('jSON Schema valitation', function(){",
+									"",
+									"if(json.lenght){",
+									"    pm.expect(json[0]).to.have.keys(['ID','Msg']);",
+									"}",
+									"});",
+									"",
+									"pm.collectionVariables.set('bookId2', json.ID);",
+									"pm.test('ID guardado en collectionVariables', () => pm.collectionVariables.get('bookId2'));"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"let randomIsbn = Math.floor(10000 + Math.random() * 90000).toString();",
+									"",
+									"let randomAisle = Math.floor(100 + Math.random() * 900).toString();",
+									"",
+									"pm.collectionVariables.set(\"isbn2\", randomIsbn);",
+									"pm.collectionVariables.set(\"aisle2\", randomAisle);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"{{bookName}}\",\n  \"isbn\": \"{{isbn2}}\",\n  \"aisle\": \"{{aisle2}}\",\n  \"author\": \"{{author}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/Addbook.php",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"Addbook.php"
+							]
+						},
+						"description": "Agrega un nuevo libro. Devuelve { Msg, ID } donde ID = isbn + aisle."
+					},
+					"response": []
+				},
+				{
+					"name": "obtener libro 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('jSON Schema valitation', function(){",
+									"",
+									"if (json.length) {",
+									"  pm.expect(json[0]).to.have.keys(['book_name','isbn','aisle','author']);",
+									"}",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 500ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/GetBook.php?ID={{bookId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetBook.php"
+							],
+							"query": [
+								{
+									"key": "ID",
+									"value": "{{bookId1}}",
+									"description": "Concatenación de isbn + aisle"
+								}
+							]
+						},
+						"description": "Devuelve un array con la info del libro."
+					},
+					"response": []
+				},
+				{
+					"name": "obtener libro 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('jSON Schema valitation', function(){",
+									"",
+									"if (json.length) {",
+									"  pm.expect(json[0]).to.have.keys(['book_name','isbn','aisle','author']);",
+									"}",
+									"});",
+									"",
+									"pm.test(\"Response time is less than 500ms\", function () {",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/GetBook.php?ID={{bookId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetBook.php"
+							],
+							"query": [
+								{
+									"key": "ID",
+									"value": "{{bookId1}}",
+									"description": "Concatenación de isbn + aisle"
+								}
+							]
+						},
+						"description": "Devuelve un array con la info del libro."
+					},
+					"response": []
+				},
+				{
+					"name": "eliminar libro 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"pm.test('validate error msg', function(){",
+									"    pm.expect(json.msg).to.eq(\"book is successfully deleted\")",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ID\": \"{{bookId1}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/DeleteBook.php",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"DeleteBook.php"
+							]
+						},
+						"description": "Elimina un libro por ID."
+					},
+					"response": []
+				},
+				{
+					"name": "eliminar libro 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', () => pm.response.to.have.status(200));",
+									"const json = pm.response.json();",
+									"pm.test('validate error msg', function(){",
+									"    pm.expect(json.msg).to.eq(\"book is successfully deleted\")",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ID\": \"{{bookId2}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/DeleteBook.php",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"DeleteBook.php"
+							]
+						},
+						"description": "Elimina un libro por ID."
+					},
+					"response": []
+				},
+				{
+					"name": "obtener libro 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 404', () => pm.response.to.have.status(404));",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('validate error msg', function(){",
+									"    pm.expect(json.msg).to.eq(\"The book by requested bookid / author name does not exists!\")",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/GetBook.php?ID={{bookId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetBook.php"
+							],
+							"query": [
+								{
+									"key": "ID",
+									"value": "{{bookId1}}",
+									"description": "Concatenación de isbn + aisle"
+								}
+							]
+						},
+						"description": "Devuelve un array con la info del libro."
+					},
+					"response": []
+				},
+				{
+					"name": "obtener libro 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 404', () => pm.response.to.have.status(404));",
+									"const json = pm.response.json();",
+									"",
+									"pm.test('validate error msg', function(){",
+									"    pm.expect(json.msg).to.eq(\"The book by requested bookid / author name does not exists!\")",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/GetBook.php?ID={{bookId1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetBook.php"
+							],
+							"query": [
+								{
+									"key": "ID",
+									"value": "{{bookId1}}",
+									"description": "Concatenación de isbn + aisle"
+								}
+							]
+						},
+						"description": "Devuelve un array con la info del libro."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "agregar libro",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 200', () => pm.response.to.have.status(200));",
+							"",
+							"const json = pm.response.json();",
+							"",
+							"pm.test('jSON Schema valitation', function(){",
+							"",
+							"if(json.lenght){",
+							"    pm.expect(json[0]).to.have.keys(['ID','Msg']);",
+							"}",
+							"});",
+							"",
+							"pm.collectionVariables.set('bookId', json.ID);",
+							"pm.test('ID guardado en collectionVariables', () => pm.collectionVariables.get('bookId'));",
+							"",
+							"pm.test('check ID is correct', function(){",
+							"    pm.expect(pm.collectionVariables.get('bookId')).to.be.eq(pm.collectionVariables.get('isbn')+pm.collectionVariables.get('aisle'))",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"{{bookName}}\",\n  \"isbn\": \"{{isbn}}\",\n  \"aisle\": \"{{aisle}}\",\n  \"author\": \"{{author}}\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Addbook.php",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Addbook.php"
+					]
+				},
+				"description": "Agrega un nuevo libro. Devuelve { Msg, ID } donde ID = isbn + aisle."
+			},
+			"response": []
+		},
+		{
+			"name": "agregar libro error",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 500', () => pm.response.to.have.status(500));",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"{{bookName}}\",\n  \"isbn\": \"{{isbn}}\",\n  \"aisle\": \"##\",\n  \"author\": \"{{author}}\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Addbook.php",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Addbook.php"
+					]
+				},
+				"description": "Agrega un nuevo libro. Devuelve { Msg, ID } donde ID = isbn + aisle."
+			},
+			"response": []
+		},
+		{
+			"name": "obtener un libro",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 200', () => pm.response.to.have.status(200));",
+							"const json = pm.response.json();",
+							"",
+							"pm.test('jSON Schema valitation', function(){",
+							"",
+							"if (json.length) {",
+							"  pm.expect(json[0]).to.have.keys(['book_name','isbn','aisle','author']);",
+							"}",
+							"});",
+							"",
+							"pm.test(\"Response time is less than 500ms\", function () {",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/GetBook.php?ID={{bookId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"GetBook.php"
+					],
+					"query": [
+						{
+							"key": "ID",
+							"value": "{{bookId}}",
+							"description": "Concatenación de isbn + aisle"
+						}
+					]
+				},
+				"description": "Devuelve un array con la info del libro."
+			},
+			"response": []
+		},
+		{
+			"name": "obtener un libro no existente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 404', () => pm.response.to.have.status(404));",
+							"const json = pm.response.json();",
+							"",
+							"pm.test('validate error msg', function(){",
+							"    pm.expect(json.msg).to.eq(\"The book by requested bookid / author name does not exists!\")",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/GetBook.php?ID=232131",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"GetBook.php"
+					],
+					"query": [
+						{
+							"key": "ID",
+							"value": "232131",
+							"description": "Concatenación de isbn + aisle"
+						}
+					]
+				},
+				"description": "Devuelve un array con la info del libro."
+			},
+			"response": []
+		},
+		{
+			"name": "eliminar libro",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 200', () => pm.response.to.have.status(200));",
+							"const json = pm.response.json();",
+							"pm.test('validate error msg', function(){",
+							"    pm.expect(json.msg).to.eq(\"book is successfully deleted\")",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"ID\": \"{{bookId}}\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/DeleteBook.php",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"DeleteBook.php"
+					]
+				},
+				"description": "Elimina un libro por ID."
+			},
+			"response": []
+		},
+		{
+			"name": "eliminar libro Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status 404', () => pm.response.to.have.status(404));",
+							"const json = pm.response.json();",
+							"pm.test('validate error msg', function(){",
+							"    pm.expect(json.msg).to.eq(\"Delete Book operation failed, looks like the book doesnt exists\")",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"ID\": \"232342\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/DeleteBook.php",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"DeleteBook.php"
+					]
+				},
+				"description": "Elimina un libro por ID."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "bookName",
+			"value": "Fundamentos de Programación",
+			"type": "string"
+		},
+		{
+			"key": "isbn",
+			"value": "12345",
+			"type": "string"
+		},
+		{
+			"key": "aisle",
+			"value": "678",
+			"type": "string"
+		},
+		{
+			"key": "author",
+			"value": "Juan Pérez",
+			"type": "string"
+		},
+		{
+			"key": "bookId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "bookId1",
+			"value": ""
+		},
+		{
+			"key": "bookId2",
+			"value": ""
+		},
+		{
+			"key": "isbn1",
+			"value": ""
+		},
+		{
+			"key": "aisle1",
+			"value": ""
+		},
+		{
+			"key": "isbn2",
+			"value": ""
+		},
+		{
+			"key": "aisle2",
+			"value": ""
+		}
+	]
+}
